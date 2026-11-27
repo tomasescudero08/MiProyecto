@@ -19,4 +19,8 @@ Route::prefix('v1')->group(function () {
     Route::get('departamentos/{id}/ciudades', [DepartamentoController::class, 'ciudades']);
     Route::get('clima', [ClimaController::class, 'show']);
 
+    Route::middleware('auth:sanctum')->group(function () {
+        // Aquí irán me, logout y los CRUD
+    });
+
 });
