@@ -1,26 +1,24 @@
 <?php
 
-use Illuminate\Http\Request;
-use Illuminate\Support\Facades\Route;
-use App\Http\Controllers\Api\V1\DepartamentoController;
+use App\Http\Controllers\Api\V1\AuthController;
 use App\Http\Controllers\Api\V1\ClimaController;
-use App\Http\Controllers\Api\V1\ReservationController as ApiReservationController;
-
-
-Route::get('/user', function (Request $request) {
-
-Route::post('reservations', [ApiReservationController::class, 'store']);
-    return $request->user();
-})->middleware('auth:sanctum');
-
+use App\Http\Controllers\Api\V1\DepartamentoController;
+use App\Http\Controllers\Api\V1\ReservationController;
+use Illuminate\Support\Facades\Route;
 
 Route::prefix('v1')->group(function () {
-    Route::get('departamentos', [DepartamentoController::class, 'index']);
-    Route::get('departamentos/{id}/ciudades', [DepartamentoController::class, 'ciudades']);
-    Route::get('clima', [ClimaController::class, 'show']);
 
+    // Públicas
+    Route::post('login', [AuthController::class, 'login']);
+
+    // Protegidas con token
     Route::middleware('auth:sanctum')->group(function () {
-        // Aquí irán me, logout y los CRUD
-    });
+        Route::post('logout', [AuthController::class, 'logout']);
+        Route::get('me', [AuthController::class, 'me']);
 
+        Route::get('departamentos', [DepartamentoController::class, 'index']);
+        Route::get('departamentos/{id}/ciudades', [DepartamentoController::class, 'ciudades']);
+        Route::get('clima', [ClimaController::class, 'show']);
+        Route::post('reservations', [ReservationController::class, 'store']);
+    });
 });
