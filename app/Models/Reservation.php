@@ -21,6 +21,8 @@ class Reservation extends Model
         'total_price',
         'status',
         'special_requests',
+        'departamento_origen',
+        'ciudad_origen',
     ];
 
     public function room()

@@ -59,6 +59,7 @@ class ReservationController extends Controller
             Mail::to($reservation->customer_email)
                 ->send(new ReservationConfirmationMail($reservation));
         } catch (\Exception $e) {
+            report($e);
         }
 
         return redirect()->route('reservations.success', $reservation->id)
