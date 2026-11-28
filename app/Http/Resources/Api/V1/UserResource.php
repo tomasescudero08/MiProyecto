@@ -13,7 +13,8 @@ class UserResource extends JsonResource
             'id' => $this->id,
             'name' => $this->name,
             'email' => $this->email,
-            'role' => $this->role, // ajusta al campo donde guardas el rol
+            'is_admin' => (bool) $this->is_admin,
+            'role' => $this->is_admin ? 'admin' : 'cliente',
         ];
     }
 }
