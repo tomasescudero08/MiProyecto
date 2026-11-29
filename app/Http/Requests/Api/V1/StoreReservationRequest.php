@@ -24,5 +24,7 @@ class StoreReservationRequest extends FormRequest
             'departamento_origen' => ['nullable', 'string', 'max:100'],
             'ciudad_origen' => ['nullable', 'string', 'max:100'],
         ];
+        
     }
+
 }

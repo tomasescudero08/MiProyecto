@@ -4,30 +4,27 @@ use App\Http\Controllers\Api\V1\AuthController;
 use App\Http\Controllers\Api\V1\ClimaController;
 use App\Http\Controllers\Api\V1\DepartamentoController;
 use App\Http\Controllers\Api\V1\ReservationController;
+use App\Http\Controllers\Api\V1\CategoryController;
+use App\Http\Controllers\Api\V1\RoomController;
+use App\Http\Controllers\Api\V1\ResumenController;
 use Illuminate\Support\Facades\Route;
-use Illuminate\Http\Request;
 
-
-Route::prefix('v1')->group(function () {
+Route::prefix('v1')->name('api.v1.')->group(function () {
 
     // Públicas
-    Route::post('login', [AuthController::class, 'login']);
+    Route::post('login', [AuthController::class, 'login'])->middleware('throttle:login');
 
     // Protegidas con token
-    Route::middleware('auth:sanctum')->group(function () {
+    Route::middleware(['auth:sanctum', 'throttle:api'])->group(function () {
         Route::post('logout', [AuthController::class, 'logout']);
         Route::get('me', [AuthController::class, 'me']);
 
         Route::get('departamentos', [DepartamentoController::class, 'index']);
         Route::get('departamentos/{id}/ciudades', [DepartamentoController::class, 'ciudades']);
         Route::get('clima', [ClimaController::class, 'show']);
-        Route::post('reservations', [ReservationController::class, 'store']);
+        Route::apiResource('reservations', ReservationController::class);
+        Route::apiResource('categories', CategoryController::class);
+        Route::apiResource('rooms', RoomController::class);
+        Route::get('resumen', ResumenController::class)->middleware('admin.api');
     });
-});
-
-Route::get('v1/debug-auth', function (Request $request) {
-    return [
-        'header_authorization' => $request->header('Authorization') ? 'recibido' : 'no recibido',
-        'bearer_token' => $request->bearerToken() ? 'recibido' : 'no recibido',
-    ];
 });

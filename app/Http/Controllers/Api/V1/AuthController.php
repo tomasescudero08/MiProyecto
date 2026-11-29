@@ -12,6 +12,13 @@ use Illuminate\Validation\ValidationException;
 
 class AuthController extends Controller
 {
+    /**
+ * Iniciar sesión
+ *
+ * Devuelve un token Bearer para usar en las demás peticiones.
+ *
+ * @unauthenticated
+ */
     public function login(LoginRequest $request)
     {
         $user = User::where('email', $request->email)->first();
