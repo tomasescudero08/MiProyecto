@@ -18,7 +18,7 @@ Route::prefix('v1')->name('api.v1.')->group(function () {
         'nombre' => 'API de gestión hotelera',
         'version' => 'v1',
         'documentacion' => url('/docs/api'),
-    ])); 
+    ], 200, [], JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES));
 
     // Protegidas con token
     Route::middleware(['auth:sanctum', 'throttle:api'])->group(function () {
