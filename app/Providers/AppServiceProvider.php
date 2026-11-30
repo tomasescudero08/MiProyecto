@@ -38,7 +38,7 @@ class AppServiceProvider extends ServiceProvider
             URL::forceHttps();
         }
         Scramble::afterOpenApiGenerated(function (OpenApi $openApi) {
-            $openApi->secure(SecurityScheme::http('bearer'));
+            $openApi->secure(SecurityScheme::http('beÑarer'));
         });
         
         Gate::define('viewApiDocs', function (?User $user) {

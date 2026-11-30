@@ -4,6 +4,7 @@ use Monolog\Handler\NullHandler;
 use Monolog\Handler\StreamHandler;
 use Monolog\Handler\SyslogUdpHandler;
 use Monolog\Processor\PsrLogMessageProcessor;
+use Logtail\Monolog\LogtailHandler;
 
 return [
 
@@ -63,6 +64,16 @@ return [
             'path' => storage_path('logs/laravel.log'),
             'level' => env('LOG_LEVEL', 'debug'),
             'replace_placeholders' => true,
+        ],
+
+        'betterstack' => [
+            'driver' => 'monolog',
+            'level' => env('LOG_LEVEL', 'debug'),
+            'handler' => LogtailHandler::class,
+            'handler_with' => [
+                'sourceToken' => env('BETTER_STACK_SOURCE_TOKEN'),
+                'endpoint' => env('BETTER_STACK_SOURCE_ENDPOINT'),
+            ],
         ],
 
         'daily' => [
