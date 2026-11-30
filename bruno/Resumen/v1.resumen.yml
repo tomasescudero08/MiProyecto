@@ -1,0 +1,107 @@
+info:
+  name: v1.resumen
+  type: http
+  seq: 1
+  tags:
+    - Resumen
+
+http:
+  method: GET
+  url: "{{baseUrl}}/v1/resumen"
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false
+
+examples:
+  - name: 200 Response
+    request:
+      url: "{{baseUrl}}/v1/resumen"
+      method: GET
+    response:
+      status: 200
+      statusText: OK
+      headers:
+        - name: Content-Type
+          value: application/json
+      body:
+        type: json
+        data: |-
+          {
+            "data": {
+              "reservas": {
+                "total": 0,
+                "por_estado": {
+                  "pending": 0,
+                  "confirmed": 0,
+                  "cancelled": 0
+                },
+                "proximas_llegadas": 0
+              },
+              "ingresos": {
+                "confirmados": 0,
+                "pendientes": 0
+              },
+              "habitaciones": {
+                "total": 0,
+                "activas": 0
+              },
+              "top_ciudades_origen": [
+                {
+                  "id": 0,
+                  "user_id": "",
+                  "room_id": 0,
+                  "customer_name": "",
+                  "customer_email": "",
+                  "customer_phone": "",
+                  "check_in": "",
+                  "check_out": "",
+                  "total_price": "",
+                  "status": "",
+                  "special_requests": "",
+                  "created_at": "",
+                  "updated_at": "",
+                  "departamento_origen": "",
+                  "ciudad_origen": ""
+                }
+              ]
+            }
+          }
+  - name: 401 Response
+    description: Unauthenticated
+    request:
+      url: "{{baseUrl}}/v1/resumen"
+      method: GET
+    response:
+      status: 401
+      statusText: Unauthorized
+      headers:
+        - name: Content-Type
+          value: application/json
+      body:
+        type: json
+        data: |-
+          {
+            "message": ""
+          }
+  - name: 429 Response
+    description: Too many requests
+    request:
+      url: "{{baseUrl}}/v1/resumen"
+      method: GET
+    response:
+      status: 429
+      statusText: Too Many Requests
+      headers:
+        - name: Content-Type
+          value: application/json
+      body:
+        type: json
+        data: |-
+          {
+            "message": ""
+          }

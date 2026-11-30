@@ -1,0 +1,6 @@
+name: Produccion
+variables:
+  - name: baseUrl
+    value: https://miproyecto.website/api
+  - name: token
+    value: 11|SOdPBX6CY46ZO0IOb071FqyeVyayrdqNbWHjFcpbba1bbd65

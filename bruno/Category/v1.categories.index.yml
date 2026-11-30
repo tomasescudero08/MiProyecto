@@ -1,0 +1,101 @@
+info:
+  name: v1.categories.index
+  type: http
+  seq: 1
+  tags:
+    - Category
+
+http:
+  method: GET
+  url: "{{baseUrl}}/v1/categories"
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false
+
+examples:
+  - name: 200 Response
+    description: Paginated set of `CategoryResource`
+    request:
+      url: "{{baseUrl}}/v1/categories"
+      method: GET
+    response:
+      status: 200
+      statusText: OK
+      headers:
+        - name: Content-Type
+          value: application/json
+      body:
+        type: json
+        data: |-
+          {
+            "data": [
+              {
+                "id": "",
+                "name": "",
+                "slug": "",
+                "price": "",
+                "created_at": ""
+              }
+            ],
+            "links": {
+              "first": "",
+              "last": "",
+              "prev": "",
+              "next": ""
+            },
+            "meta": {
+              "current_page": 0,
+              "from": "",
+              "last_page": 0,
+              "links": [
+                {
+                  "url": "",
+                  "label": "",
+                  "active": false
+                }
+              ],
+              "path": "",
+              "per_page": 0,
+              "to": "",
+              "total": 0
+            }
+          }
+  - name: 401 Response
+    description: Unauthenticated
+    request:
+      url: "{{baseUrl}}/v1/categories"
+      method: GET
+    response:
+      status: 401
+      statusText: Unauthorized
+      headers:
+        - name: Content-Type
+          value: application/json
+      body:
+        type: json
+        data: |-
+          {
+            "message": ""
+          }
+  - name: 429 Response
+    description: Too many requests
+    request:
+      url: "{{baseUrl}}/v1/categories"
+      method: GET
+    response:
+      status: 429
+      statusText: Too Many Requests
+      headers:
+        - name: Content-Type
+          value: application/json
+      body:
+        type: json
+        data: |-
+          {
+            "message": ""
+          }

@@ -1,0 +1,120 @@
+info:
+  name: Iniciar sesión
+  type: http
+  seq: 1
+  tags:
+    - Auth
+
+http:
+  method: POST
+  url: "{{baseUrl}}/v1/login"
+  body:
+    type: json
+    data: |-
+      {
+        "email": "admin@gmail.com",
+        "password": "123456789",
+        "device_name": "bruno"
+      }
+
+runtime:
+  variables:
+    - name: baseUrl
+      value: http://127.0.0.1:8000/api
+  scripts:
+    - type: after-response
+      code: bru.setEnvVar("token", res.body.token);
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false
+
+examples:
+  - name: 200 Response
+    request:
+      url: "{{baseUrl}}/v1/login"
+      method: POST
+      body:
+        type: json
+        data: |-
+          {
+            "email": "",
+            "password": "",
+            "device_name": ""
+          }
+    response:
+      status: 200
+      statusText: OK
+      headers:
+        - name: Content-Type
+          value: application/json
+      body:
+        type: json
+        data: |-
+          {
+            "token": "",
+            "token_type": "",
+            "user": {
+              "id": "",
+              "name": "",
+              "email": "",
+              "is_admin": false,
+              "role": "admin"
+            }
+          }
+  - name: 422 Response
+    description: Validation error
+    request:
+      url: "{{baseUrl}}/v1/login"
+      method: POST
+      body:
+        type: json
+        data: |-
+          {
+            "email": "",
+            "password": "",
+            "device_name": ""
+          }
+    response:
+      status: 422
+      statusText: Unprocessable Entity
+      headers:
+        - name: Content-Type
+          value: application/json
+      body:
+        type: json
+        data: |-
+          {
+            "message": "",
+            "errors": {}
+          }
+  - name: 429 Response
+    description: Too many requests
+    request:
+      url: "{{baseUrl}}/v1/login"
+      method: POST
+      body:
+        type: json
+        data: |-
+          {
+            "email": "",
+            "password": "",
+            "device_name": ""
+          }
+    response:
+      status: 429
+      statusText: Too Many Requests
+      headers:
+        - name: Content-Type
+          value: application/json
+      body:
+        type: json
+        data: |-
+          {
+            "message": ""
+          }
+
+docs: Devuelve un token Bearer para usar en las demás peticiones.

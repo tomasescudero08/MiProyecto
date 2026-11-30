@@ -1,0 +1,300 @@
+info:
+  name: v1.reservations.update
+  type: http
+  seq: 4
+  tags:
+    - Reservation
+
+http:
+  method: PUT
+  url: "{{baseUrl}}/v1/reservations/:reservation"
+  params:
+    - name: reservation
+      value: ""
+      type: path
+      description: The reservation ID
+  body:
+    type: json
+    data: |-
+      {
+        "room_id": 0,
+        "customer_name": "",
+        "customer_email": "",
+        "customer_phone": "",
+        "check_in": "",
+        "check_out": "",
+        "status": "pending",
+        "special_requests": "",
+        "departamento_origen": "",
+        "ciudad_origen": ""
+      }
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false
+
+examples:
+  - name: 200 Response
+    description: "`ReservationResource`"
+    request:
+      url: "{{baseUrl}}/v1/reservations/:reservation"
+      method: PUT
+      params:
+        - name: reservation
+          value: ""
+          type: path
+          description: The reservation ID
+      body:
+        type: json
+        data: |-
+          {
+            "room_id": 0,
+            "customer_name": "",
+            "customer_email": "",
+            "customer_phone": "",
+            "check_in": "",
+            "check_out": "",
+            "status": "pending",
+            "special_requests": "",
+            "departamento_origen": "",
+            "ciudad_origen": ""
+          }
+    response:
+      status: 200
+      statusText: OK
+      headers:
+        - name: Content-Type
+          value: application/json
+      body:
+        type: json
+        data: |-
+          {
+            "data": {
+              "id": "",
+              "user_id": "",
+              "room_id": "",
+              "room": {
+                "id": "",
+                "category_id": "",
+                "category": {
+                  "id": "",
+                  "name": "",
+                  "slug": "",
+                  "price": "",
+                  "created_at": ""
+                },
+                "title": "",
+                "slug": "",
+                "badge_tag": "",
+                "description": "",
+                "short_description": "",
+                "price_per_night": "",
+                "capacity": "",
+                "rating": "",
+                "image_url": "",
+                "is_active": false,
+                "created_at": ""
+              },
+              "customer_name": "",
+              "customer_email": "",
+              "customer_phone": "",
+              "check_in": "",
+              "check_out": "",
+              "total_price": "",
+              "status": "",
+              "special_requests": "",
+              "departamento_origen": "",
+              "ciudad_origen": "",
+              "created_at": ""
+            }
+          }
+  - name: 401 Response
+    description: Unauthenticated
+    request:
+      url: "{{baseUrl}}/v1/reservations/:reservation"
+      method: PUT
+      params:
+        - name: reservation
+          value: ""
+          type: path
+          description: The reservation ID
+      body:
+        type: json
+        data: |-
+          {
+            "room_id": 0,
+            "customer_name": "",
+            "customer_email": "",
+            "customer_phone": "",
+            "check_in": "",
+            "check_out": "",
+            "status": "pending",
+            "special_requests": "",
+            "departamento_origen": "",
+            "ciudad_origen": ""
+          }
+    response:
+      status: 401
+      statusText: Unauthorized
+      headers:
+        - name: Content-Type
+          value: application/json
+      body:
+        type: json
+        data: |-
+          {
+            "message": ""
+          }
+  - name: 403 Response
+    description: Authorization error
+    request:
+      url: "{{baseUrl}}/v1/reservations/:reservation"
+      method: PUT
+      params:
+        - name: reservation
+          value: ""
+          type: path
+          description: The reservation ID
+      body:
+        type: json
+        data: |-
+          {
+            "room_id": 0,
+            "customer_name": "",
+            "customer_email": "",
+            "customer_phone": "",
+            "check_in": "",
+            "check_out": "",
+            "status": "pending",
+            "special_requests": "",
+            "departamento_origen": "",
+            "ciudad_origen": ""
+          }
+    response:
+      status: 403
+      statusText: Forbidden
+      headers:
+        - name: Content-Type
+          value: application/json
+      body:
+        type: json
+        data: |-
+          {
+            "message": ""
+          }
+  - name: 404 Response
+    description: Not found
+    request:
+      url: "{{baseUrl}}/v1/reservations/:reservation"
+      method: PUT
+      params:
+        - name: reservation
+          value: ""
+          type: path
+          description: The reservation ID
+      body:
+        type: json
+        data: |-
+          {
+            "room_id": 0,
+            "customer_name": "",
+            "customer_email": "",
+            "customer_phone": "",
+            "check_in": "",
+            "check_out": "",
+            "status": "pending",
+            "special_requests": "",
+            "departamento_origen": "",
+            "ciudad_origen": ""
+          }
+    response:
+      status: 404
+      statusText: Not Found
+      headers:
+        - name: Content-Type
+          value: application/json
+      body:
+        type: json
+        data: |-
+          {
+            "message": ""
+          }
+  - name: 422 Response
+    description: Validation error
+    request:
+      url: "{{baseUrl}}/v1/reservations/:reservation"
+      method: PUT
+      params:
+        - name: reservation
+          value: ""
+          type: path
+          description: The reservation ID
+      body:
+        type: json
+        data: |-
+          {
+            "room_id": 0,
+            "customer_name": "",
+            "customer_email": "",
+            "customer_phone": "",
+            "check_in": "",
+            "check_out": "",
+            "status": "pending",
+            "special_requests": "",
+            "departamento_origen": "",
+            "ciudad_origen": ""
+          }
+    response:
+      status: 422
+      statusText: Unprocessable Entity
+      headers:
+        - name: Content-Type
+          value: application/json
+      body:
+        type: json
+        data: |-
+          {
+            "message": "",
+            "errors": {}
+          }
+  - name: 429 Response
+    description: Too many requests
+    request:
+      url: "{{baseUrl}}/v1/reservations/:reservation"
+      method: PUT
+      params:
+        - name: reservation
+          value: ""
+          type: path
+          description: The reservation ID
+      body:
+        type: json
+        data: |-
+          {
+            "room_id": 0,
+            "customer_name": "",
+            "customer_email": "",
+            "customer_phone": "",
+            "check_in": "",
+            "check_out": "",
+            "status": "pending",
+            "special_requests": "",
+            "departamento_origen": "",
+            "ciudad_origen": ""
+          }
+    response:
+      status: 429
+      statusText: Too Many Requests
+      headers:
+        - name: Content-Type
+          value: application/json
+      body:
+        type: json
+        data: |-
+          {
+            "message": ""
+          }

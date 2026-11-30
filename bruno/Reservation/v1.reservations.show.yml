@@ -1,0 +1,172 @@
+info:
+  name: v1.reservations.show
+  type: http
+  seq: 3
+  tags:
+    - Reservation
+
+http:
+  method: GET
+  url: "{{baseUrl}}/v1/reservations/:reservation"
+  params:
+    - name: reservation
+      value: ""
+      type: path
+      description: The reservation ID
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false
+
+examples:
+  - name: 200 Response
+    description: "`ReservationResource`"
+    request:
+      url: "{{baseUrl}}/v1/reservations/:reservation"
+      method: GET
+      params:
+        - name: reservation
+          value: ""
+          type: path
+          description: The reservation ID
+    response:
+      status: 200
+      statusText: OK
+      headers:
+        - name: Content-Type
+          value: application/json
+      body:
+        type: json
+        data: |-
+          {
+            "data": {
+              "id": "",
+              "user_id": "",
+              "room_id": "",
+              "room": {
+                "id": "",
+                "category_id": "",
+                "category": {
+                  "id": "",
+                  "name": "",
+                  "slug": "",
+                  "price": "",
+                  "created_at": ""
+                },
+                "title": "",
+                "slug": "",
+                "badge_tag": "",
+                "description": "",
+                "short_description": "",
+                "price_per_night": "",
+                "capacity": "",
+                "rating": "",
+                "image_url": "",
+                "is_active": false,
+                "created_at": ""
+              },
+              "customer_name": "",
+              "customer_email": "",
+              "customer_phone": "",
+              "check_in": "",
+              "check_out": "",
+              "total_price": "",
+              "status": "",
+              "special_requests": "",
+              "departamento_origen": "",
+              "ciudad_origen": "",
+              "created_at": ""
+            }
+          }
+  - name: 401 Response
+    description: Unauthenticated
+    request:
+      url: "{{baseUrl}}/v1/reservations/:reservation"
+      method: GET
+      params:
+        - name: reservation
+          value: ""
+          type: path
+          description: The reservation ID
+    response:
+      status: 401
+      statusText: Unauthorized
+      headers:
+        - name: Content-Type
+          value: application/json
+      body:
+        type: json
+        data: |-
+          {
+            "message": ""
+          }
+  - name: 403 Response
+    description: Authorization error
+    request:
+      url: "{{baseUrl}}/v1/reservations/:reservation"
+      method: GET
+      params:
+        - name: reservation
+          value: ""
+          type: path
+          description: The reservation ID
+    response:
+      status: 403
+      statusText: Forbidden
+      headers:
+        - name: Content-Type
+          value: application/json
+      body:
+        type: json
+        data: |-
+          {
+            "message": ""
+          }
+  - name: 404 Response
+    description: Not found
+    request:
+      url: "{{baseUrl}}/v1/reservations/:reservation"
+      method: GET
+      params:
+        - name: reservation
+          value: ""
+          type: path
+          description: The reservation ID
+    response:
+      status: 404
+      statusText: Not Found
+      headers:
+        - name: Content-Type
+          value: application/json
+      body:
+        type: json
+        data: |-
+          {
+            "message": ""
+          }
+  - name: 429 Response
+    description: Too many requests
+    request:
+      url: "{{baseUrl}}/v1/reservations/:reservation"
+      method: GET
+      params:
+        - name: reservation
+          value: ""
+          type: path
+          description: The reservation ID
+    response:
+      status: 429
+      statusText: Too Many Requests
+      headers:
+        - name: Content-Type
+          value: application/json
+      body:
+        type: json
+        data: |-
+          {
+            "message": ""
+          }

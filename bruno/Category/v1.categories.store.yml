@@ -1,0 +1,160 @@
+info:
+  name: v1.categories.store
+  type: http
+  seq: 2
+  tags:
+    - Category
+
+http:
+  method: POST
+  url: "{{baseUrl}}/v1/categories"
+  body:
+    type: json
+    data: |-
+      {
+        "name": "",
+        "slug": "",
+        "price": ""
+      }
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false
+
+examples:
+  - name: 201 Response
+    description: "`CategoryResource`"
+    request:
+      url: "{{baseUrl}}/v1/categories"
+      method: POST
+      body:
+        type: json
+        data: |-
+          {
+            "name": "",
+            "slug": "",
+            "price": ""
+          }
+    response:
+      status: 201
+      statusText: Created
+      headers:
+        - name: Content-Type
+          value: application/json
+      body:
+        type: json
+        data: |-
+          {
+            "data": {
+              "id": "",
+              "name": "",
+              "slug": "",
+              "price": "",
+              "created_at": ""
+            }
+          }
+  - name: 401 Response
+    description: Unauthenticated
+    request:
+      url: "{{baseUrl}}/v1/categories"
+      method: POST
+      body:
+        type: json
+        data: |-
+          {
+            "name": "",
+            "slug": "",
+            "price": ""
+          }
+    response:
+      status: 401
+      statusText: Unauthorized
+      headers:
+        - name: Content-Type
+          value: application/json
+      body:
+        type: json
+        data: |-
+          {
+            "message": ""
+          }
+  - name: 403 Response
+    description: Authorization error
+    request:
+      url: "{{baseUrl}}/v1/categories"
+      method: POST
+      body:
+        type: json
+        data: |-
+          {
+            "name": "",
+            "slug": "",
+            "price": ""
+          }
+    response:
+      status: 403
+      statusText: Forbidden
+      headers:
+        - name: Content-Type
+          value: application/json
+      body:
+        type: json
+        data: |-
+          {
+            "message": ""
+          }
+  - name: 422 Response
+    description: Validation error
+    request:
+      url: "{{baseUrl}}/v1/categories"
+      method: POST
+      body:
+        type: json
+        data: |-
+          {
+            "name": "",
+            "slug": "",
+            "price": ""
+          }
+    response:
+      status: 422
+      statusText: Unprocessable Entity
+      headers:
+        - name: Content-Type
+          value: application/json
+      body:
+        type: json
+        data: |-
+          {
+            "message": "",
+            "errors": {}
+          }
+  - name: 429 Response
+    description: Too many requests
+    request:
+      url: "{{baseUrl}}/v1/categories"
+      method: POST
+      body:
+        type: json
+        data: |-
+          {
+            "name": "",
+            "slug": "",
+            "price": ""
+          }
+    response:
+      status: 429
+      statusText: Too Many Requests
+      headers:
+        - name: Content-Type
+          value: application/json
+      body:
+        type: json
+        data: |-
+          {
+            "message": ""
+          }

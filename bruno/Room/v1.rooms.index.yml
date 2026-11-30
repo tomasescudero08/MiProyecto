@@ -1,0 +1,339 @@
+info:
+  name: v1.rooms.index
+  type: http
+  seq: 1
+  tags:
+    - Room
+
+http:
+  method: GET
+  url: "{{baseUrl}}/v1/rooms"
+  params:
+    - name: category_id
+      value: ""
+      type: query
+      disabled: true
+    - name: buscar
+      value: ""
+      type: query
+      disabled: true
+    - name: precio_min
+      value: "0"
+      type: query
+      disabled: true
+    - name: precio_max
+      value: "0"
+      type: query
+      disabled: true
+    - name: capacidad
+      value: "1"
+      type: query
+      disabled: true
+    - name: activa
+      value: "true"
+      type: query
+      disabled: true
+    - name: activa
+      value: "false"
+      type: query
+      disabled: true
+    - name: activa
+      value: "1"
+      type: query
+      disabled: true
+    - name: activa
+      value: "0"
+      type: query
+      disabled: true
+    - name: per_page
+      value: "1"
+      type: query
+      disabled: true
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false
+
+examples:
+  - name: 200 Response
+    description: Paginated set of `RoomResource`
+    request:
+      url: "{{baseUrl}}/v1/rooms"
+      method: GET
+      params:
+        - name: category_id
+          value: ""
+          type: query
+          disabled: true
+        - name: buscar
+          value: ""
+          type: query
+          disabled: true
+        - name: precio_min
+          value: "0"
+          type: query
+          disabled: true
+        - name: precio_max
+          value: "0"
+          type: query
+          disabled: true
+        - name: capacidad
+          value: "1"
+          type: query
+          disabled: true
+        - name: activa
+          value: "true"
+          type: query
+          disabled: true
+        - name: activa
+          value: "false"
+          type: query
+          disabled: true
+        - name: activa
+          value: "1"
+          type: query
+          disabled: true
+        - name: activa
+          value: "0"
+          type: query
+          disabled: true
+        - name: per_page
+          value: "1"
+          type: query
+          disabled: true
+    response:
+      status: 200
+      statusText: OK
+      headers:
+        - name: Content-Type
+          value: application/json
+      body:
+        type: json
+        data: |-
+          {
+            "data": [
+              {
+                "id": "",
+                "category_id": "",
+                "category": {
+                  "id": "",
+                  "name": "",
+                  "slug": "",
+                  "price": "",
+                  "created_at": ""
+                },
+                "title": "",
+                "slug": "",
+                "badge_tag": "",
+                "description": "",
+                "short_description": "",
+                "price_per_night": "",
+                "capacity": "",
+                "rating": "",
+                "image_url": "",
+                "is_active": false,
+                "created_at": ""
+              }
+            ],
+            "links": {
+              "first": "",
+              "last": "",
+              "prev": "",
+              "next": ""
+            },
+            "meta": {
+              "current_page": 0,
+              "from": "",
+              "last_page": 0,
+              "links": [
+                {
+                  "url": "",
+                  "label": "",
+                  "active": false
+                }
+              ],
+              "path": "",
+              "per_page": 0,
+              "to": "",
+              "total": 0
+            }
+          }
+  - name: 401 Response
+    description: Unauthenticated
+    request:
+      url: "{{baseUrl}}/v1/rooms"
+      method: GET
+      params:
+        - name: category_id
+          value: ""
+          type: query
+          disabled: true
+        - name: buscar
+          value: ""
+          type: query
+          disabled: true
+        - name: precio_min
+          value: "0"
+          type: query
+          disabled: true
+        - name: precio_max
+          value: "0"
+          type: query
+          disabled: true
+        - name: capacidad
+          value: "1"
+          type: query
+          disabled: true
+        - name: activa
+          value: "true"
+          type: query
+          disabled: true
+        - name: activa
+          value: "false"
+          type: query
+          disabled: true
+        - name: activa
+          value: "1"
+          type: query
+          disabled: true
+        - name: activa
+          value: "0"
+          type: query
+          disabled: true
+        - name: per_page
+          value: "1"
+          type: query
+          disabled: true
+    response:
+      status: 401
+      statusText: Unauthorized
+      headers:
+        - name: Content-Type
+          value: application/json
+      body:
+        type: json
+        data: |-
+          {
+            "message": ""
+          }
+  - name: 422 Response
+    description: Validation error
+    request:
+      url: "{{baseUrl}}/v1/rooms"
+      method: GET
+      params:
+        - name: category_id
+          value: ""
+          type: query
+          disabled: true
+        - name: buscar
+          value: ""
+          type: query
+          disabled: true
+        - name: precio_min
+          value: "0"
+          type: query
+          disabled: true
+        - name: precio_max
+          value: "0"
+          type: query
+          disabled: true
+        - name: capacidad
+          value: "1"
+          type: query
+          disabled: true
+        - name: activa
+          value: "true"
+          type: query
+          disabled: true
+        - name: activa
+          value: "false"
+          type: query
+          disabled: true
+        - name: activa
+          value: "1"
+          type: query
+          disabled: true
+        - name: activa
+          value: "0"
+          type: query
+          disabled: true
+        - name: per_page
+          value: "1"
+          type: query
+          disabled: true
+    response:
+      status: 422
+      statusText: Unprocessable Entity
+      headers:
+        - name: Content-Type
+          value: application/json
+      body:
+        type: json
+        data: |-
+          {
+            "message": "",
+            "errors": {}
+          }
+  - name: 429 Response
+    description: Too many requests
+    request:
+      url: "{{baseUrl}}/v1/rooms"
+      method: GET
+      params:
+        - name: category_id
+          value: ""
+          type: query
+          disabled: true
+        - name: buscar
+          value: ""
+          type: query
+          disabled: true
+        - name: precio_min
+          value: "0"
+          type: query
+          disabled: true
+        - name: precio_max
+          value: "0"
+          type: query
+          disabled: true
+        - name: capacidad
+          value: "1"
+          type: query
+          disabled: true
+        - name: activa
+          value: "true"
+          type: query
+          disabled: true
+        - name: activa
+          value: "false"
+          type: query
+          disabled: true
+        - name: activa
+          value: "1"
+          type: query
+          disabled: true
+        - name: activa
+          value: "0"
+          type: query
+          disabled: true
+        - name: per_page
+          value: "1"
+          type: query
+          disabled: true
+    response:
+      status: 429
+      statusText: Too Many Requests
+      headers:
+        - name: Content-Type
+          value: application/json
+      body:
+        type: json
+        data: |-
+          {
+            "message": ""
+          }

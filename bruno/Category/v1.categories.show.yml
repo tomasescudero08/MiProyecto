@@ -1,0 +1,119 @@
+info:
+  name: v1.categories.show
+  type: http
+  seq: 3
+  tags:
+    - Category
+
+http:
+  method: GET
+  url: "{{baseUrl}}/v1/categories/:category"
+  params:
+    - name: category
+      value: ""
+      type: path
+      description: The category ID
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false
+
+examples:
+  - name: 200 Response
+    description: "`CategoryResource`"
+    request:
+      url: "{{baseUrl}}/v1/categories/:category"
+      method: GET
+      params:
+        - name: category
+          value: ""
+          type: path
+          description: The category ID
+    response:
+      status: 200
+      statusText: OK
+      headers:
+        - name: Content-Type
+          value: application/json
+      body:
+        type: json
+        data: |-
+          {
+            "data": {
+              "id": "",
+              "name": "",
+              "slug": "",
+              "price": "",
+              "created_at": ""
+            }
+          }
+  - name: 401 Response
+    description: Unauthenticated
+    request:
+      url: "{{baseUrl}}/v1/categories/:category"
+      method: GET
+      params:
+        - name: category
+          value: ""
+          type: path
+          description: The category ID
+    response:
+      status: 401
+      statusText: Unauthorized
+      headers:
+        - name: Content-Type
+          value: application/json
+      body:
+        type: json
+        data: |-
+          {
+            "message": ""
+          }
+  - name: 404 Response
+    description: Not found
+    request:
+      url: "{{baseUrl}}/v1/categories/:category"
+      method: GET
+      params:
+        - name: category
+          value: ""
+          type: path
+          description: The category ID
+    response:
+      status: 404
+      statusText: Not Found
+      headers:
+        - name: Content-Type
+          value: application/json
+      body:
+        type: json
+        data: |-
+          {
+            "message": ""
+          }
+  - name: 429 Response
+    description: Too many requests
+    request:
+      url: "{{baseUrl}}/v1/categories/:category"
+      method: GET
+      params:
+        - name: category
+          value: ""
+          type: path
+          description: The category ID
+    response:
+      status: 429
+      statusText: Too Many Requests
+      headers:
+        - name: Content-Type
+          value: application/json
+      body:
+        type: json
+        data: |-
+          {
+            "message": ""
+          }

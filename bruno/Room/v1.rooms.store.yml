@@ -1,0 +1,223 @@
+info:
+  name: v1.rooms.store
+  type: http
+  seq: 2
+  tags:
+    - Room
+
+http:
+  method: POST
+  url: "{{baseUrl}}/v1/rooms"
+  body:
+    type: json
+    data: |-
+      {
+        "category_id": 0,
+        "title": "",
+        "slug": "",
+        "badge_tag": "",
+        "description": "",
+        "short_description": "",
+        "price_per_night": 0,
+        "capacity": 0,
+        "rating": 0,
+        "image_url": "",
+        "is_active": false
+      }
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false
+
+examples:
+  - name: 201 Response
+    description: "`RoomResource`"
+    request:
+      url: "{{baseUrl}}/v1/rooms"
+      method: POST
+      body:
+        type: json
+        data: |-
+          {
+            "category_id": 0,
+            "title": "",
+            "slug": "",
+            "badge_tag": "",
+            "description": "",
+            "short_description": "",
+            "price_per_night": 0,
+            "capacity": 0,
+            "rating": 0,
+            "image_url": "",
+            "is_active": false
+          }
+    response:
+      status: 201
+      statusText: Created
+      headers:
+        - name: Content-Type
+          value: application/json
+      body:
+        type: json
+        data: |-
+          {
+            "data": {
+              "id": "",
+              "category_id": "",
+              "category": {
+                "id": "",
+                "name": "",
+                "slug": "",
+                "price": "",
+                "created_at": ""
+              },
+              "title": "",
+              "slug": "",
+              "badge_tag": "",
+              "description": "",
+              "short_description": "",
+              "price_per_night": "",
+              "capacity": "",
+              "rating": "",
+              "image_url": "",
+              "is_active": false,
+              "created_at": ""
+            }
+          }
+  - name: 401 Response
+    description: Unauthenticated
+    request:
+      url: "{{baseUrl}}/v1/rooms"
+      method: POST
+      body:
+        type: json
+        data: |-
+          {
+            "category_id": 0,
+            "title": "",
+            "slug": "",
+            "badge_tag": "",
+            "description": "",
+            "short_description": "",
+            "price_per_night": 0,
+            "capacity": 0,
+            "rating": 0,
+            "image_url": "",
+            "is_active": false
+          }
+    response:
+      status: 401
+      statusText: Unauthorized
+      headers:
+        - name: Content-Type
+          value: application/json
+      body:
+        type: json
+        data: |-
+          {
+            "message": ""
+          }
+  - name: 403 Response
+    description: Authorization error
+    request:
+      url: "{{baseUrl}}/v1/rooms"
+      method: POST
+      body:
+        type: json
+        data: |-
+          {
+            "category_id": 0,
+            "title": "",
+            "slug": "",
+            "badge_tag": "",
+            "description": "",
+            "short_description": "",
+            "price_per_night": 0,
+            "capacity": 0,
+            "rating": 0,
+            "image_url": "",
+            "is_active": false
+          }
+    response:
+      status: 403
+      statusText: Forbidden
+      headers:
+        - name: Content-Type
+          value: application/json
+      body:
+        type: json
+        data: |-
+          {
+            "message": ""
+          }
+  - name: 422 Response
+    description: Validation error
+    request:
+      url: "{{baseUrl}}/v1/rooms"
+      method: POST
+      body:
+        type: json
+        data: |-
+          {
+            "category_id": 0,
+            "title": "",
+            "slug": "",
+            "badge_tag": "",
+            "description": "",
+            "short_description": "",
+            "price_per_night": 0,
+            "capacity": 0,
+            "rating": 0,
+            "image_url": "",
+            "is_active": false
+          }
+    response:
+      status: 422
+      statusText: Unprocessable Entity
+      headers:
+        - name: Content-Type
+          value: application/json
+      body:
+        type: json
+        data: |-
+          {
+            "message": "",
+            "errors": {}
+          }
+  - name: 429 Response
+    description: Too many requests
+    request:
+      url: "{{baseUrl}}/v1/rooms"
+      method: POST
+      body:
+        type: json
+        data: |-
+          {
+            "category_id": 0,
+            "title": "",
+            "slug": "",
+            "badge_tag": "",
+            "description": "",
+            "short_description": "",
+            "price_per_night": 0,
+            "capacity": 0,
+            "rating": 0,
+            "image_url": "",
+            "is_active": false
+          }
+    response:
+      status: 429
+      statusText: Too Many Requests
+      headers:
+        - name: Content-Type
+          value: application/json
+      body:
+        type: json
+        data: |-
+          {
+            "message": ""
+          }
