@@ -17,6 +17,7 @@ RUN apt-get update && apt-get install -y \
     nginx \
     gettext-base
 
+    
 # Limpiar caché de paquetes apt
 RUN apt-get clean && rm -rf /var/lib/apt/lists/*
 
@@ -60,4 +61,4 @@ EXPOSE 9000
 
 RUN chown -R www-data:www-data /var/www/public /var/www/storage /var/www/bootstrap/cache
 
-CMD /bin/bash -c "php artisan config:clear && php artisan cache:clear && php artisan view:clear && php artisan migrate --force && php artisan db:seed --force && envsubst '\$PORT' < /etc/nginx/conf.d/app.conf.template > /etc/nginx/conf.d/app.conf && php-fpm -D && nginx -g 'daemon off;'"
+CMD /bin/bash -c "php artisan migrate --force && php artisan config:clear && php artisan view:clear && envsubst '\$PORT' < /etc/nginx/conf.d/app.conf.template > /etc/nginx/conf.d/app.conf && php-fpm -D && nginx -g 'daemon off;'"
