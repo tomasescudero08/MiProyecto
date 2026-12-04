@@ -41,8 +41,13 @@ Route::post('/reservations', [ReservationController::class, 'store'])->name('res
 Route::get('/reservations/{reservation}/success', [ReservationController::class, 'success'])->name('reservations.success');
 
 // Detalles individuales públicos
-Route::get('/rooms/{room}', [RoomController::class, 'show'])->name('rooms.show');
-Route::get('/services/{service}', [ServiceController::class, 'show'])->name('services.show');
+Route::get('/rooms/{room}', [RoomController::class, 'show'])
+    ->whereNumber('room')
+    ->name('rooms.show');
+
+Route::get('/services/{service}', [ServiceController::class, 'show'])
+    ->whereNumber('service')
+    ->name('services.show');
 
 
 /*
