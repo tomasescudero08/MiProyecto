@@ -236,8 +236,7 @@
                                             @elseif($review->service) Servicio: {{ $review->service->name }}
                                             @else Experiencia General @endif
                                         </p>
-                                        <p class="text-white opacity-75 mb-0"><small><strong>Fecha:</strong> {{ $review->created_at->format('d/m/Y - h:i A') }}</small></p>
-                                    </div>
+                                        <p class="text-white opacity-75 mb-0"><small><strong>Fecha:</strong> {{ $review->created_at?->format('d/m/Y - h:i A') ?? 'Sin fecha' }}</small></p>                                    </div>
                                     <hr class="border-secondary opacity-25">
                                     <div class="p-3 bg-dark rounded border border-secondary border-opacity-25">
                                         <h6 class="text-gold mb-2">Comentario Completo:</h6>
