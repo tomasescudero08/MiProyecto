@@ -8,14 +8,19 @@ use App\Http\Requests\Api\V1\UpdateCategoryRequest;
 use App\Http\Resources\Api\V1\CategoryResource;
 use App\Models\Category;
 use App\Models\Room;
+use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Gate;
 
 class CategoryController extends Controller
 {
-    public function index()
-    {
-        return CategoryResource::collection(Category::orderBy('name')->paginate(15));
-    }
+    public function index(Request $request)
+{
+    $request->validate(['per_page' => ['sometimes', 'integer', 'min:1', 'max:50']]);
+
+    return CategoryResource::collection(
+        Category::orderBy('name')->paginate($request->integer('per_page', 15))
+    );
+}
 
     public function store(StoreCategoryRequest $request)
     {
