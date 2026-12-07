@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Api\V1;
 
 use App\Http\Controllers\Controller;
 use App\Models\ReservationConflict;
+use Carbon\Carbon;
 use Illuminate\Http\Request;
 
 class ReservationConflictController extends Controller
@@ -28,10 +29,10 @@ class ReservationConflictController extends Controller
                 'action' => $c->action,
                 'room_id' => $c->room_id,
                 'room_title' => $c->room?->title,
-                'check_in' => $c->check_in?->toDateString(),
-                'check_out' => $c->check_out?->toDateString(),
-                'conflicting_check_in' => $c->conflictingReservation?->check_in?->toDateString(),
-                'conflicting_check_out' => $c->conflictingReservation?->check_out?->toDateString(),
+                'check_in' => $this->fecha($c->check_in),
+                'check_out' => $this->fecha($c->check_out),
+                'conflicting_check_in' => $this->fecha($c->conflictingReservation?->check_in),
+                'conflicting_check_out' => $this->fecha($c->conflictingReservation?->check_out),
                 'user_name' => $c->user?->name,
                 'created_at' => $c->created_at?->toIso8601String(),
             ])->values(),
@@ -41,5 +42,11 @@ class ReservationConflictController extends Controller
                 'total' => $conflictos->total(),
             ],
         ]);
+    }
+
+    /** Acepta fechas como Carbon o como texto (la reserva no las convierte) y las devuelve Y-m-d. */
+    private function fecha($valor): ?string
+    {
+        return $valor ? Carbon::parse($valor)->toDateString() : null;
     }
 }
