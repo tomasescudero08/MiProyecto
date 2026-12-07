@@ -8,11 +8,14 @@ use App\Http\Controllers\Api\V1\CategoryController;
 use App\Http\Controllers\Api\V1\RoomController;
 use App\Http\Controllers\Api\V1\ResumenController;
 use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\Api\V1\RegisterController;
+use App\Http\Controllers\Api\V1\ReservationConflictController;
 
 Route::prefix('v1')->name('api.v1.')->group(function () {
 
     // Públicas
     Route::post('login', [AuthController::class, 'login'])->middleware('throttle:login');
+    Route::post('/register', [RegisterController::class, 'register'])->middleware('throttle:6,1');
 
     Route::get('/', fn () => response()->json([
         'nombre' => 'API de gestión hotelera',
@@ -32,5 +35,7 @@ Route::prefix('v1')->name('api.v1.')->group(function () {
         Route::apiResource('categories', CategoryController::class);
         Route::apiResource('rooms', RoomController::class);
         Route::get('resumen', ResumenController::class)->middleware('admin.api');
+
+        Route::get('/reservation-conflicts', [ReservationConflictController::class, 'index']);
     });
 });

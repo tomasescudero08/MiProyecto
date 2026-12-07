@@ -8,7 +8,9 @@ use App\Http\Requests\Api\V1\UpdateReservationRequest;
 use App\Http\Resources\Api\V1\ReservationResource;
 use App\Mail\ReservationConfirmationMail;
 use App\Models\Reservation;
+use App\Models\ReservationConflict;
 use App\Models\Room;
+use Carbon\Carbon;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Gate;
 use Illuminate\Support\Facades\Mail;
@@ -56,6 +58,11 @@ class ReservationController extends Controller
 
         $room = Room::findOrFail($data['room_id']);
 
+        // REGLA DE NEGOCIO: una habitación no puede tener dos reservas que se crucen.
+        if ($cruce = $this->buscarCruce($room->id, $data['check_in'], $data['check_out'])) {
+            return $this->rechazarPorCruce($request, $room, $data['check_in'], $data['check_out'], $cruce, 'create');
+        }
+
         $reservation = new Reservation($data + [
             'total_price' => $this->calcularTotal($room, $data['check_in'], $data['check_out']),
             'status' => 'pending',
@@ -92,8 +99,26 @@ class ReservationController extends Controller
 
         $reservation->fill($request->validated());
 
+        $cambioHabitacionOFechas = $request->hasAny(['room_id', 'check_in', 'check_out']);
+        // Reactivar una reserva cancelada también ocupa la habitación otra vez
+        $reactiva = $request->has('status')
+            && $reservation->getOriginal('status') === 'cancelled'
+            && $request->status !== 'cancelled';
+
+        // REGLA DE NEGOCIO: no se permite que dos reservas activas se crucen en la misma habitación.
+        if ($reservation->status !== 'cancelled' && ($cambioHabitacionOFechas || $reactiva)) {
+            $entrada = Carbon::parse($reservation->check_in)->toDateString();
+            $salida = Carbon::parse($reservation->check_out)->toDateString();
+
+            if ($cruce = $this->buscarCruce((int) $reservation->room_id, $entrada, $salida, $reservation->id)) {
+                return $this->rechazarPorCruce(
+                    $request, Room::findOrFail($reservation->room_id), $entrada, $salida, $cruce, 'update'
+                );
+            }
+        }
+
         // Recalcula el total si cambió la habitación o las fechas
-        if ($request->hasAny(['room_id', 'check_in', 'check_out'])) {
+        if ($cambioHabitacionOFechas) {
             $room = Room::findOrFail($reservation->room_id);
             $reservation->total_price = $this->calcularTotal(
                 $room,
@@ -114,6 +139,44 @@ class ReservationController extends Controller
         $reservation->delete();
 
         return response()->noContent();
+    }
+
+    /**
+     * Busca una reserva activa (no cancelada) de la misma habitación que se cruce con el rango.
+     * Dos reservas se cruzan si la entrada de una es anterior a la salida de la otra y viceversa;
+     * salir y entrar el mismo día NO es cruce.
+     */
+    private function buscarCruce(int $roomId, string $entrada, string $salida, ?int $ignorarId = null): ?Reservation
+    {
+        return Reservation::where('room_id', $roomId)
+            ->where('status', '!=', 'cancelled')
+            ->when($ignorarId, fn ($q, $id) => $q->where('id', '!=', $id))
+            ->whereDate('check_in', '<', $salida)
+            ->whereDate('check_out', '>', $entrada)
+            ->orderBy('check_in')
+            ->first();
+    }
+
+    /** Guarda el evento en el historial y responde 422 con el motivo. */
+    private function rechazarPorCruce(Request $request, Room $room, string $entrada, string $salida, Reservation $cruce, string $accion)
+    {
+        ReservationConflict::create([
+            'user_id' => $request->user()->id,
+            'room_id' => $room->id,
+            'conflicting_reservation_id' => $cruce->id,
+            'check_in' => $entrada,
+            'check_out' => $salida,
+            'action' => $accion,
+        ]);
+
+        $desde = Carbon::parse($cruce->check_in)->toDateString();
+        $hasta = Carbon::parse($cruce->check_out)->toDateString();
+        $mensaje = "La habitación no está disponible: ya tiene una reserva del {$desde} al {$hasta}.";
+
+        return response()->json([
+            'message' => $mensaje,
+            'errors' => ['check_in' => [$mensaje]],
+        ], 422);
     }
 
     private function calcularTotal(Room $room, string $checkIn, string $checkOut): float|int
