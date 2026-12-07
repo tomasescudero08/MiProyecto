@@ -5,6 +5,10 @@
 
     RewriteEngine On
 
+    RewriteEngine On
+    RewriteCond %{HTTP_HOST} ^miproyecto\.website$ [NC]
+    RewriteRule ^(.*)$ https://www.miproyecto.website/$1 [R=308,L]
+
     # Handle Authorization Header
     RewriteCond %{HTTP:Authorization} .
     RewriteRule .* - [E=HTTP_AUTHORIZATION:%{HTTP:Authorization}]
