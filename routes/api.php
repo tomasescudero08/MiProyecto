@@ -10,6 +10,7 @@ use App\Http\Controllers\Api\V1\ResumenController;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\Api\V1\RegisterController;
 use App\Http\Controllers\Api\V1\ReservationConflictController;
+use App\Http\Controllers\Api\V2\ReservationController as ReservationControllerV2;
 
 Route::prefix('v1')->name('api.v1.')->group(function () {
 
@@ -39,3 +40,19 @@ Route::prefix('v1')->name('api.v1.')->group(function () {
         Route::get('/reservation-conflicts', [ReservationConflictController::class, 'index']);
     });
 });
+
+Route::prefix('v2')->name('api.v2.')->group(function () {
+
+    Route::get('/', fn () => response()->json([
+        'nombre' => 'API de gestión hotelera',
+        'version' => 'v2',
+        'documentacion' => url('/docs/v2'),
+    ], 200, [], JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES));
+
+    // Protegidas con el mismo token de la v1
+    Route::middleware(['auth:sanctum', 'throttle:api'])->group(function () {
+        Route::get('reservations', [ReservationControllerV2::class, 'index']);
+        Route::get('reservations/{reservation}', [ReservationControllerV2::class, 'show']);
+    });
+});
+

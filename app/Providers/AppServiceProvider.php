@@ -18,6 +18,8 @@ use Dedoc\Scramble\Support\Generator\OpenApi;
 use Dedoc\Scramble\Support\Generator\SecurityScheme;
 use App\Models\User;
 use Illuminate\Support\Facades\Gate;
+use Illuminate\Routing\Route;
+use Illuminate\Support\Str;
 
 class AppServiceProvider extends ServiceProvider
 {
@@ -34,12 +36,24 @@ class AppServiceProvider extends ServiceProvider
      */
     public function boot(): void
     {
-        if (app()->environment('production')) {
-            URL::forceHttps();
-        }
+        
+            // Autenticación Bearer (se registra ANTES de las APIs para que todas la compartan)
         Scramble::afterOpenApiGenerated(function (OpenApi $openApi) {
-            $openApi->secure(SecurityScheme::http('beÑarer'));
+            $openApi->secure(SecurityScheme::http('bearer'));
         });
+
+        // Una documentación por versión, cada una con su propia URL
+        Scramble::registerApi('v1', [
+            'api_path' => 'api/v1',
+            'info' => ['version' => '1.0.0'],
+        ])->expose(ui: 'docs/v1', document: 'docs/v1.json');
+
+        Scramble::registerApi('v2', [
+            'api_path' => 'api/v2',
+            'info' => ['version' => '2.0.0'],
+        ])->expose(ui: 'docs/v2', document: 'docs/v2.json');
+
+        Scramble::ignoreDefaultRoutes();
         
         Gate::define('viewApiDocs', function (?User $user) {
             return true;
@@ -88,7 +102,7 @@ class AppServiceProvider extends ServiceProvider
                 });
             });
         }
-    
+
 
     
 }
