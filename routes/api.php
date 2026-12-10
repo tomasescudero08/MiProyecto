@@ -11,6 +11,7 @@ use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\Api\V1\RegisterController;
 use App\Http\Controllers\Api\V1\ReservationConflictController;
 use App\Http\Controllers\Api\V2\ReservationController as ReservationControllerV2;
+use App\Http\Controllers\Api\V1\ReportController;
 
 Route::prefix('v1')->name('api.v1.')->group(function () {
 
@@ -38,6 +39,9 @@ Route::prefix('v1')->name('api.v1.')->group(function () {
         Route::get('resumen', ResumenController::class)->middleware('admin.api');
 
         Route::get('/reservation-conflicts', [ReservationConflictController::class, 'index']);
+
+        Route::get('reports/reservations/excel', [ReportController::class, 'excel']);
+         Route::get('reports/reservations/pdf', [ReportController::class, 'pdf']);
     });
 });
 

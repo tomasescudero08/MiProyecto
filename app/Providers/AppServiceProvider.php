@@ -28,9 +28,8 @@ class AppServiceProvider extends ServiceProvider
      */
     public function register(): void
     {
-        //
+        Scramble::ignoreDefaultRoutes();
     }
-
     /**
      * Bootstrap any application services.
      */
@@ -52,8 +51,6 @@ class AppServiceProvider extends ServiceProvider
             'api_path' => 'api/v2',
             'info' => ['version' => '2.0.0'],
         ])->expose(ui: 'docs/v2', document: 'docs/v2.json');
-
-        Scramble::ignoreDefaultRoutes();
         
         Gate::define('viewApiDocs', function (?User $user) {
             return true;
